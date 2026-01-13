@@ -1,4 +1,5 @@
-var computerChoice = ""
+let computerChoice = ""
+let humanChoice = ""
 
 function getComputerChoice() {
     const randomizer = Math.floor(Math.random() * 3)
@@ -17,3 +18,12 @@ function getComputerChoice() {
     }
     return computerChoice;
 }
+
+function getHumanChoice() {
+    const choice = prompt("Please pick your choice between rock, paper, and scissors!")
+    humanChoice = choice
+    return humanChoice
+}
+
+getHumanChoice()
+console.log(humanChoice)
