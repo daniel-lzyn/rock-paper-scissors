@@ -37,8 +37,7 @@ function announcer(winner){
     } else {
         console.log("Announcer Error!")
     }
-    console.log("Human Score: " + humanScore + "\n" +
-                "Computer Score: " + computerScore + "\n\n")
+    console.log("\n\n")
 }
 
 function playRound() {
@@ -98,4 +97,23 @@ function playRound() {
     }
 }
 
-playRound()
+function playGame(){
+    playRound()
+    playRound()
+    playRound()
+    playRound()
+    playRound()
+    console.log("Human Score: " + humanScore + "\n" +
+                "Computer Score: " + computerScore)
+    if(humanScore > computerScore){
+        console.log("Human wins!")
+    } else if(humanScore < computerScore){
+        console.log("Computer wins!")
+    } else if(humanScore === computerScore){
+        console.log("It's a tie! Both human and computer have the same score!")
+    } else{
+        console.log("Scoring system error!")
+    }
+}
+
+playGame()
