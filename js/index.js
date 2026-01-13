@@ -1,5 +1,7 @@
 let computerChoice = ""
 let humanChoice = ""
+let humanScore = 0
+let computerScore = 0
 
 function getComputerChoice() {
     const randomizer = Math.floor(Math.random() * 3)
@@ -21,9 +23,81 @@ function getComputerChoice() {
 
 function getHumanChoice() {
     const choice = prompt("Please pick your choice between rock, paper, and scissors!")
-    humanChoice = choice
+    humanChoice = choice.toLocaleLowerCase()
     return humanChoice
 }
 
-getHumanChoice()
-console.log(humanChoice)
+function announcer(winner){
+    console.log("\n\nHuman Choice: " + humanChoice + "\n" +
+                "Computer Choice: " + computerChoice)
+    if(winner === 0){
+        console.log("Tie! Both human and computer have the same choice.")
+    } else if (winner === 1){
+        console.log("Human wins! " + humanChoice + " beats " + computerChoice + "!")
+    } else if (winner === 2){
+        console.log("Computer wins! " + computerChoice + " beats " + humanChoice + "!")
+    } else {
+        console.log("Announcer Error!")
+    }
+    console.log("Human Score: " + humanScore + "\n" +
+                "Computer Score: " + computerScore + "\n\n")
+}
+
+function playRound() {
+    let gameState = 0
+    getHumanChoice()
+    getComputerChoice()
+
+    switch(humanChoice) {
+        case "rock":
+            if(computerChoice === "rock"){
+                gameState = 0
+                announcer(gameState)
+            } else if(computerChoice === "paper"){
+                gameState = 2
+                computerScore++
+                announcer(gameState)
+            } else if(computerChoice === "scissors"){
+                gameState = 1
+                humanChoice++
+                announcer(gameState)
+            } else{
+                console.log("Announcer error!")
+            }
+            break
+        case "paper":
+            if(computerChoice === "rock"){
+                gameState = 1
+                humanScore++
+                announcer(gameState)
+            } else if(computerChoice === "paper"){
+                gameState =0
+                announcer(gameState)
+            } else if(computerChoice === "scissors"){
+                gameState = 2
+                computerScore++
+                announcer(gameState)
+            } else{
+                console.log("Announcer error!")
+            }
+            break
+        case "scissors":
+            if(computerChoice === "rock"){
+                gameState = 2
+                computerScore++
+                announcer(gameState)
+            } else if(computerChoice === "paper"){
+                gameState = 1
+                humanScore++
+                announcer(gameState)
+            } else if(computerChoice === "scissors"){
+                gameState = 0
+                announcer(gameState)
+            } else{
+                console.log("Announcer error!")
+            }
+            break
+    }
+}
+
+playRound()
