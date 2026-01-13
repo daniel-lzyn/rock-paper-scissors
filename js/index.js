@@ -18,13 +18,11 @@ function getComputerChoice() {
         default:
             console.log("Randomizer Error!")
     }
-    return computerChoice;
 }
 
 function getHumanChoice() {
     const choice = prompt("Please pick your choice between rock, paper, and scissors!")
     humanChoice = choice.toLocaleLowerCase()
-    return humanChoice
 }
 
 function announcer(winner){
