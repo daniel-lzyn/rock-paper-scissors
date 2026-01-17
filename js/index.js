@@ -99,10 +99,6 @@ function playRound() {
 
 function playGame(){
     playRound()
-    playRound()
-    playRound()
-    playRound()
-    playRound()
     console.log("Human Score: " + humanScore + "\n" +
                 "Computer Score: " + computerScore)
     if(humanScore > computerScore){
