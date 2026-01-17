@@ -3,6 +3,19 @@ let humanChoice = ""
 let humanScore = 0
 let computerScore = 0
 
+const scoreboard = document.querySelector("div");
+const humanScoreHeader = document.createElement("h2");
+const computerScoreHeader = document.createElement("h2");
+
+scoreboard.appendChild(humanScoreHeader);
+scoreboard.appendChild(computerScoreHeader);
+
+humanScoreHeader.textContent = "Human Score: " + humanScore;
+computerScoreHeader.textContent = "Computer Score: " + computerScore;
+humanScoreHeader.hidden = true;
+computerScoreHeader.hidden = true; 
+
+
 function getComputerChoice() {
     const randomizer = Math.floor(Math.random() * 3)
     switch (randomizer) {
@@ -95,9 +108,7 @@ function playRound(humanChoice) {
 const btn = document.querySelectorAll("button");
 btn.forEach(btn => {
     btn.addEventListener("click", (e) => {
-        humanChoice = e.target.textContent.toLowerCase()
-        playRound(humanChoice)
+        humanChoice = e.target.textContent.toLowerCase();
+        playRound(humanChoice);
     });
 });
-
-console.log(btn)
