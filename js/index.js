@@ -20,11 +20,6 @@ function getComputerChoice() {
     }
 }
 
-function getHumanChoice() {
-    const choice = prompt("Please pick your choice between rock, paper, and scissors!")
-    humanChoice = choice.toLocaleLowerCase()
-}
-
 function announcer(winner){
     console.log("\n\nHuman Choice: " + humanChoice + "\n" +
                 "Computer Choice: " + computerChoice)
@@ -40,10 +35,10 @@ function announcer(winner){
     console.log("\n\n")
 }
 
-function playRound() {
+function playRound(humanChoice) {
     let gameState = 0
-    getHumanChoice()
     getComputerChoice()
+    humanChoice = humanChoice.toLowerCase();
 
     switch(humanChoice) {
         case "rock":
@@ -96,3 +91,13 @@ function playRound() {
             break
     }
 }
+
+const btn = document.querySelectorAll("button");
+btn.forEach(btn => {
+    btn.addEventListener("click", (e) => {
+        humanChoice = e.target.textContent.toLowerCase()
+        playRound(humanChoice)
+    });
+});
+
+console.log(btn)
