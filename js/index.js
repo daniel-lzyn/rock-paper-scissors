@@ -2,16 +2,27 @@ let computerChoice = ""
 let humanChoice = ""
 let humanScore = 0
 let computerScore = 0
+let round = 0
 
 const scoreboard = document.querySelector("div");
+const humanChoiceHeader = document.createElement("h2");
 const humanScoreHeader = document.createElement("h2");
 const computerScoreHeader = document.createElement("h2");
+const computerChoiceHeader = document.createElement("h2");
+const announcerText = document.createElement("h1");
 
+scoreboard.appendChild(humanChoiceHeader);
+scoreboard.appendChild(computerChoiceHeader);
 scoreboard.appendChild(humanScoreHeader);
 scoreboard.appendChild(computerScoreHeader);
+scoreboard.appendChild(announcerText);
 
+humanChoiceHeader.textContent = "Human Choice: " + humanChoice;
+computerChoiceHeader.textContent = "Computer Choice: " + computerChoice;
 humanScoreHeader.textContent = "Human Score: " + humanScore;
 computerScoreHeader.textContent = "Computer Score: " + computerScore;
+humanChoiceHeader.hidden = true;
+computerChoiceHeader.hidden = true;
 humanScoreHeader.hidden = true;
 computerScoreHeader.hidden = true; 
 
@@ -33,76 +44,72 @@ function getComputerChoice() {
     }
 }
 
-function announcer(winner){
-    console.log("\n\nHuman Choice: " + humanChoice + "\n" +
-                "Computer Choice: " + computerChoice)
-    if(winner === 0){
-        console.log("Tie! Both human and computer have the same choice.")
-    } else if (winner === 1){
-        console.log("Human wins! " + humanChoice + " beats " + computerChoice + "!")
-    } else if (winner === 2){
-        console.log("Computer wins! " + computerChoice + " beats " + humanChoice + "!")
-    } else {
-        console.log("Announcer Error!")
+function announcer() {
+    if(round === 5) {
+        if (humanScore < computerScore) {
+            announcerText.textContent = "Computer wins!";
+        } else if (humanScore > computerScore) {
+            announcerText.textContent = "Human wins!";
+        } else if (humanScore === computerScore) {
+            announcerText.textContent = "Tie!"
+        } else {
+            alert("Announcer Error!");
+        };
     }
-    console.log("\n\n")
 }
 
 function playRound(humanChoice) {
-    let gameState = 0
+    humanChoiceHeader.hidden = false;
+    computerChoiceHeader.hidden = false;
+    humanScoreHeader.hidden = false;
+    computerScoreHeader.hidden = false; 
+
+    round++;
     getComputerChoice()
-    humanChoice = humanChoice.toLowerCase();
+    humanChoice = humanChoice;
+
+    humanChoiceHeader.textContent = "Human Choice: " + humanChoice;
+    computerChoiceHeader.textContent = "Computer Choice: " + computerChoice;
 
     switch(humanChoice) {
         case "rock":
-            if(computerChoice === "rock"){
-                gameState = 0
-                announcer(gameState)
+            if (computerChoice ==="rock"){
+
             } else if(computerChoice === "paper"){
-                gameState = 2
                 computerScore++
-                announcer(gameState)
             } else if(computerChoice === "scissors"){
-                gameState = 1
-                humanChoice++
-                announcer(gameState)
+                humanScore++
             } else{
-                console.log("Announcer error!")
+                console.log("Score counter error!")
             }
             break
         case "paper":
             if(computerChoice === "rock"){
-                gameState = 1
                 humanScore++
-                announcer(gameState)
-            } else if(computerChoice === "paper"){
-                gameState =0
-                announcer(gameState)
+            } else if (computerChoice === "paper") {
+
             } else if(computerChoice === "scissors"){
-                gameState = 2
                 computerScore++
-                announcer(gameState)
             } else{
-                console.log("Announcer error!")
+                console.log("Score counter error!")
             }
             break
         case "scissors":
             if(computerChoice === "rock"){
-                gameState = 2
                 computerScore++
-                announcer(gameState)
             } else if(computerChoice === "paper"){
-                gameState = 1
                 humanScore++
-                announcer(gameState)
-            } else if(computerChoice === "scissors"){
-                gameState = 0
-                announcer(gameState)
+            } else if (computerChoice === "scissors") {
+
             } else{
-                console.log("Announcer error!")
+                console.log("Score counter error!")
             }
             break
     }
+
+    humanScoreHeader.textContent = "Human Score: " + humanScore;
+    computerScoreHeader.textContent = "Computer Score: " + computerScore;
+    announcer();
 }
 
 const btn = document.querySelectorAll("button");
